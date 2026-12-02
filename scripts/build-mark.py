@@ -5,11 +5,11 @@ Usage (the pipeline resolves the painting relative to the working directory):
     python scripts/build-mark.py /tmp/ibis
 
 Needs Pillow and NumPy (the pipeline also needs SciPy). The first command cuts the painting into the sprite and
-its 4× part images; this script turns that output into everything the site ships:
+its 4× part images; this script turns that output into the published mark files:
 
 - public/mark/atlas.webp: every 4× part packed into one image, so the mark costs one request.
 - src/styles/mark.css: one absolutely placed layer per sprite layer, each showing its region of the atlas, and
-  the idle rig as CSS keyframes. The site ships no JavaScript, so the animation is CSS only. Frames whose values
+  the idle rig as CSS keyframes. Frames whose values
   lie on the straight line between their neighbours are dropped; opacity hand-overs stay instant.
 - src/components/AviorMark.astro: the markup for those layers.
 - Still images of the rest pose: public/mark/mark.png and mark-96.png (transparent), public/favicon.png, public/logo-mark.png and

@@ -10,6 +10,7 @@
       "**",
       "!dist",
       "!.astro",
+      "!public/fieldsofrevik",
       "!src/styles/mark.css",
       "!src/components/AviorMark.astro",
       "!art/ibis-2026/locked/sprite.json",
