@@ -4,7 +4,7 @@ import Full from '../layouts/Full.astro';
 
 <Full
 	title="Games — Avior Studio"
-	description="Play termcade in your terminal and Castle Drop in your browser, and peek at Fianchetto, the chess card game taking shape at Avior Studio."
+	description="Play termcade and Castle Drop, peek at Fianchetto, and explore Fields of Revik."
 >
 	<main id="main-content" class="games">
 		<section class="hero">
@@ -15,7 +15,7 @@ import Full from '../layouts/Full.astro';
 			</h1>
 			<p class="lede">
 				An arcade that lives in your terminal, a castle that really needs you to throw goblins at things, and a chess
-				game where you start with nothing but your king.
+				game where you start with nothing but your king. Explore the fantasy world of Revik.
 			</p>
 
 			<nav class="shelf" aria-label="Jump to a game">
@@ -35,6 +35,11 @@ import Full from '../layouts/Full.astro';
 					<img class="cart-art" src="/art/fianchetto-queen.webp" alt="" width="445" height="443" loading="lazy" />
 					<span class="cart-name">Fianchetto</span>
 					<span class="sticker">Coming soon</span>
+				</a>
+				<a class="cart castle" href="/fieldsofrevik/">
+					<img class="cart-art" src="/fieldsofrevik/preview.webp" alt="" width="640" height="360" loading="lazy" />
+					<span class="cart-name">Fields of Revik</span>
+					<span class="sticker">Explore the world</span>
 				</a>
 			</nav>
 		</section>
@@ -179,7 +184,7 @@ import Full from '../layouts/Full.astro';
 	}
 	.shelf {
 		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 260px));
+		grid-template-columns: repeat(4, minmax(0, 260px));
 		justify-content: center;
 		gap: 34px;
 		margin: 56px 0 0;
@@ -590,7 +595,7 @@ import Full from '../layouts/Full.astro';
 			font-size: 16px;
 		}
 		.shelf {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 			gap: 12px;
 			margin-top: 40px;
 		}

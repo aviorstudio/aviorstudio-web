@@ -1,0 +1,83 @@
+{
+	"version": "1",
+	"manifestHash": "yeg04f",
+	"options": {
+		"target": "client",
+		"buildMode": "production",
+		"entryStrategy": {
+			"type": "hoist"
+		}
+	},
+	"core": "../_astro/core.min.C6p0WUAR.js",
+	"preloader": "../_astro/qwik-preloader.Ccp8f1CS.js",
+	"bundleGraphAsset": "_astro/bundle-graph.BkAN7I-u.json",
+	"injections": [],
+	"mapping": {},
+	"bundles": {
+		"../_astro/Carousel.Owr0cMDA.js": {
+			"size": 2012,
+			"total": 48897,
+			"imports": [
+				"../_astro/core.min.C6p0WUAR.js"
+			],
+			"origins": [
+				"src/components/Carousel.tsx"
+			],
+			"interactivity": 0
+		},
+		"../_astro/core.min.C6p0WUAR.js": {
+			"size": 45580,
+			"total": 46885,
+			"imports": [
+				"../_astro/qwik-preloader.Ccp8f1CS.js"
+			],
+			"origins": [
+				"../../../../../github-pages-source-fieldsofrevik/node_modules/@builder.io/qwik/dist/core.min.mjs"
+			],
+			"interactivity": 0
+		},
+		"../_astro/qwik-preloader.Ccp8f1CS.js": {
+			"size": 1305,
+			"total": 1305,
+			"origins": [
+				"../../../../../github-pages-source-fieldsofrevik/node_modules/@builder.io/qwik/dist/preloader.mjs",
+				"@builder.io/qwik/build"
+			],
+			"interactivity": 0
+		},
+		"../_astro/qwikloader.naDMFAHy.js": {
+			"size": 3100,
+			"total": 3100,
+			"origins": [
+				"../../../../../github-pages-source-fieldsofrevik/node_modules/@builder.io/qwik/dist/qwikloader.js"
+			],
+			"interactivity": 0
+		},
+		"../_astro/root.CsuGhfuL.js": {
+			"size": 175,
+			"total": 47060,
+			"imports": [
+				"../_astro/core.min.C6p0WUAR.js"
+			],
+			"origins": [
+				"../../../../../github-pages-source-fieldsofrevik/node_modules/@qwikdev/astro/src/root.tsx"
+			],
+			"interactivity": 0
+		}
+	},
+	"assets": {
+		"_astro/bundle-graph.BkAN7I-u.json": {
+			"name": "bundle-graph.json",
+			"size": 7
+		}
+	},
+	"symbols": {},
+	"qwikLoader": "../_astro/qwikloader.naDMFAHy.js",
+	"platform": {
+		"vite": "",
+		"rollup": "4.62.4",
+		"env": "node",
+		"os": "linux",
+		"node": "24.18.1"
+	}
+}
