@@ -1,12 +1,13 @@
 ---
+import ExternalArrow from '../components/ExternalArrow.astro';
 import '../styles/global.css';
-import octicons from '@primer/octicons';
 
 interface Props {
 	title?: string;
 	description?: string;
 	path?: string;
 	noindex?: boolean;
+	showFooter?: boolean;
 }
 
 const {
@@ -14,18 +15,17 @@ const {
 	description = 'Independent games and useful developer tools. Play termcade, meet Fianchetto and Castle Drop, and explore the tools behind the work.',
 	path = Astro.url.pathname,
 	noindex = false,
+	showFooter = true,
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, 'https://avior.studio');
-const icon = (name: keyof typeof octicons, size = 16) => octicons[name].toSVG({ width: size, height: size });
 
 const nav = [
-	{ href: '/devtools', label: 'Devtools' },
 	{ href: '/games', label: 'Games' },
+	{ href: '/tools', label: 'Tools' },
 ];
 
-// A trailing slash is how a static host serves /devtools, so the comparison has
-// to survive both forms or the current page never marks itself.
+// Static hosts may serve directory URLs with a trailing slash.
 const current = (href: string) => path === href || path === `${href}/`;
 
 const structuredData = {
@@ -82,21 +82,23 @@ const structuredData = {
 						))
 					}
 					<a class="out" href="https://github.com/aviorstudio">
-						GitHub <span class="icon" set:html={icon('arrow-up-right', 13)} />
+						GitHub <ExternalArrow />
 					</a>
 				</nav>
 			</header>
 
 			<slot />
 
-			<footer>
-				<a class="brand footer-brand" href="/" aria-label="Avior Studio home">
-					<img class="brand-mark" src="/mark/mark-96.png" alt="" width="96" height="96" />
-					<span>Avior Studio</span>
-				</a>
-				<p><a href="/devtools">Devtools</a> · <a href="/games">Games</a> · <a href="https://github.com/aviorstudio">GitHub</a></p>
-				<p>© {new Date().getFullYear()} Avior Studio</p>
-			</footer>
+			{showFooter && (
+				<footer>
+					<a class="brand footer-brand" href="/" aria-label="Avior Studio home">
+						<img class="brand-mark" src="/mark/mark-96.png" alt="" width="96" height="96" />
+						<span>Avior Studio</span>
+					</a>
+					<p><a href="/games">Games</a> · <a href="/tools">Tools</a> · <a href="https://github.com/aviorstudio">GitHub</a></p>
+					<p>© {new Date().getFullYear()} Avior Studio</p>
+				</footer>
+			)}
 		</div>
 	</body>
 </html>
@@ -108,12 +110,11 @@ const structuredData = {
 	.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--bone); font: 500 19px var(--serif); letter-spacing: .01em; text-decoration: none; }
 	.brand-mark { width: 44px; height: 44px; }
 	.site-header nav { display: flex; align-items: center; gap: 26px; }
-	.site-header nav a { color: var(--quiet); font-size: 13px; font-weight: 560; letter-spacing: .02em; text-decoration: none; border-bottom: 1px solid transparent; padding: 6px 0; transition: color .15s ease, border-color .15s ease; }
+	.site-header nav a { color: var(--quiet); font-size: 13px; font-weight: 560; letter-spacing: .02em; text-decoration: none; padding: 6px 0; transition: color .15s ease; }
 	.site-header nav a:hover { color: var(--bone); }
-	.site-header nav a[aria-current='page'] { color: var(--bone); border-bottom-color: var(--seal); }
+	.site-header nav a[aria-current='page'] { color: var(--bone); }
 	.site-header nav .out { display: inline-flex; align-items: center; }
 	.site-header nav .out span { margin-left: 5px; }
-	.icon svg { display: block; fill: currentColor; }
 
 	footer { width: min(1180px, calc(100% - 40px)); min-height: 140px; margin: 40px auto 0; display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: center; border-top: 1px solid var(--line-soft); color: var(--faint); font: 500 11px var(--mono); }
 	footer p { margin: 0; }

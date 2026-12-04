@@ -1,0 +1,19 @@
+---
+import octicons from '@primer/octicons';
+
+const arrow = octicons['arrow-up-right'].toSVG({ width: 13, height: 13 });
+---
+
+<span class="external-arrow" aria-hidden="true" set:html={arrow} />
+
+<style>
+	.external-arrow {
+		display: inline-flex;
+		flex: none;
+		vertical-align: -0.125em;
+	}
+	.external-arrow :global(svg) {
+		display: block;
+		fill: currentColor;
+	}
+</style>
