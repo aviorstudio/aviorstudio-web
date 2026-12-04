@@ -50,6 +50,15 @@ img {
 	background: var(--paper);
 	color: var(--ink);
 }
+@media (prefers-reduced-motion: no-preference) {
+	@view-transition {
+		navigation: auto;
+	}
+
+	::view-transition-group(root) {
+		animation-duration: 180ms;
+	}
+}
 @media (prefers-reduced-motion: reduce) {
 	*,
 	*::before,

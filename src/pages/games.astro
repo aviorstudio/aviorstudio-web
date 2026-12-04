@@ -1,81 +1,43 @@
 ---
+import ExternalArrow from '../components/ExternalArrow.astro';
 import Full from '../layouts/Full.astro';
+import '../styles/project-list.css';
 ---
 
 <Full
-	title="Games — Avior Studio"
-	description="Play termcade and Castle Drop, peek at Fianchetto, and explore Fields of Revik."
+	title="Indie games — Avior Studio"
+	description="Explore termcade, Castle Drop, Fianchetto, Sanctum Crusade, and Fields of Revik from Avior Studio."
 >
-	<main id="main-content" class="games">
-		<section class="hero">
-			<p class="eyebrow"><span class="seal"></span> Games</p>
-			<h1>
-				Pick a world.
-				<em>Lose an afternoon.</em>
-			</h1>
-			<p class="lede">
-				An arcade that lives in your terminal, a castle that really needs you to throw goblins at things, and a chess
-				game where you start with nothing but your king. Explore the fantasy world of Revik.
-			</p>
+	<main id="main-content" class="project-list games">
+		<h1>Indie games</h1>
+		<p class="subtitle">Made with the most important ingredient</p>
 
-			<nav class="shelf" aria-label="Jump to a game">
-				<a class="cart termcade" href="#termcade">
-					<span class="cart-art" aria-hidden="true">
-						<svg class="invader" viewBox="0 0 11 8" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><rect x="2" y="0" width="1" height="1" /><rect x="8" y="0" width="1" height="1" /><rect x="3" y="1" width="1" height="1" /><rect x="7" y="1" width="1" height="1" /><rect x="2" y="2" width="1" height="1" /><rect x="3" y="2" width="1" height="1" /><rect x="4" y="2" width="1" height="1" /><rect x="5" y="2" width="1" height="1" /><rect x="6" y="2" width="1" height="1" /><rect x="7" y="2" width="1" height="1" /><rect x="8" y="2" width="1" height="1" /><rect x="1" y="3" width="1" height="1" /><rect x="2" y="3" width="1" height="1" /><rect x="4" y="3" width="1" height="1" /><rect x="5" y="3" width="1" height="1" /><rect x="6" y="3" width="1" height="1" /><rect x="8" y="3" width="1" height="1" /><rect x="9" y="3" width="1" height="1" /><rect x="0" y="4" width="1" height="1" /><rect x="1" y="4" width="1" height="1" /><rect x="2" y="4" width="1" height="1" /><rect x="3" y="4" width="1" height="1" /><rect x="4" y="4" width="1" height="1" /><rect x="5" y="4" width="1" height="1" /><rect x="6" y="4" width="1" height="1" /><rect x="7" y="4" width="1" height="1" /><rect x="8" y="4" width="1" height="1" /><rect x="9" y="4" width="1" height="1" /><rect x="10" y="4" width="1" height="1" /><rect x="0" y="5" width="1" height="1" /><rect x="2" y="5" width="1" height="1" /><rect x="3" y="5" width="1" height="1" /><rect x="4" y="5" width="1" height="1" /><rect x="5" y="5" width="1" height="1" /><rect x="6" y="5" width="1" height="1" /><rect x="7" y="5" width="1" height="1" /><rect x="8" y="5" width="1" height="1" /><rect x="10" y="5" width="1" height="1" /><rect x="0" y="6" width="1" height="1" /><rect x="2" y="6" width="1" height="1" /><rect x="8" y="6" width="1" height="1" /><rect x="10" y="6" width="1" height="1" /><rect x="3" y="7" width="1" height="1" /><rect x="4" y="7" width="1" height="1" /><rect x="6" y="7" width="1" height="1" /><rect x="7" y="7" width="1" height="1" /></svg>
-					</span>
-					<span class="cart-name">termcade</span>
-					<span class="sticker">Play now</span>
-				</a>
-				<a class="cart castle" href="#castle-drop">
-					<img class="cart-art" src="/art/castledrop-fight.webp" alt="" width="1280" height="720" loading="lazy" />
-					<span class="cart-name">Castle Drop</span>
-					<span class="sticker">Play now</span>
-				</a>
-				<a class="cart fianchetto" href="#fianchetto">
-					<img class="cart-art" src="/art/fianchetto-queen.webp" alt="" width="445" height="443" loading="lazy" />
-					<span class="cart-name">Fianchetto</span>
-					<span class="sticker">Coming soon</span>
-				</a>
-				<a class="cart castle" href="/fieldsofrevik/">
-					<img class="cart-art" src="/fieldsofrevik/preview.webp" alt="" width="640" height="360" loading="lazy" />
-					<span class="cart-name">Fields of Revik</span>
-					<span class="sticker">Explore the world</span>
-				</a>
-			</nav>
-		</section>
-
-		<section class="game termcade" id="termcade" aria-labelledby="termcade-title">
+		<section class="project-card game termcade" id="termcade" aria-labelledby="termcade-title">
 			<div class="art">
 				<div class="terminal" role="img" aria-label="A terminal window running termcade, with a pixel space invader">
-					<div class="bar"><i></i><i></i><i></i><span>~/arcade</span></div>
+					<div class="bar">~/arcade</div>
 					<div class="screen">
-						<svg class="invader big" viewBox="0 0 11 8" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><rect x="2" y="0" width="1" height="1" /><rect x="8" y="0" width="1" height="1" /><rect x="3" y="1" width="1" height="1" /><rect x="7" y="1" width="1" height="1" /><rect x="2" y="2" width="1" height="1" /><rect x="3" y="2" width="1" height="1" /><rect x="4" y="2" width="1" height="1" /><rect x="5" y="2" width="1" height="1" /><rect x="6" y="2" width="1" height="1" /><rect x="7" y="2" width="1" height="1" /><rect x="8" y="2" width="1" height="1" /><rect x="1" y="3" width="1" height="1" /><rect x="2" y="3" width="1" height="1" /><rect x="4" y="3" width="1" height="1" /><rect x="5" y="3" width="1" height="1" /><rect x="6" y="3" width="1" height="1" /><rect x="8" y="3" width="1" height="1" /><rect x="9" y="3" width="1" height="1" /><rect x="0" y="4" width="1" height="1" /><rect x="1" y="4" width="1" height="1" /><rect x="2" y="4" width="1" height="1" /><rect x="3" y="4" width="1" height="1" /><rect x="4" y="4" width="1" height="1" /><rect x="5" y="4" width="1" height="1" /><rect x="6" y="4" width="1" height="1" /><rect x="7" y="4" width="1" height="1" /><rect x="8" y="4" width="1" height="1" /><rect x="9" y="4" width="1" height="1" /><rect x="10" y="4" width="1" height="1" /><rect x="0" y="5" width="1" height="1" /><rect x="2" y="5" width="1" height="1" /><rect x="3" y="5" width="1" height="1" /><rect x="4" y="5" width="1" height="1" /><rect x="5" y="5" width="1" height="1" /><rect x="6" y="5" width="1" height="1" /><rect x="7" y="5" width="1" height="1" /><rect x="8" y="5" width="1" height="1" /><rect x="10" y="5" width="1" height="1" /><rect x="0" y="6" width="1" height="1" /><rect x="2" y="6" width="1" height="1" /><rect x="8" y="6" width="1" height="1" /><rect x="10" y="6" width="1" height="1" /><rect x="3" y="7" width="1" height="1" /><rect x="4" y="7" width="1" height="1" /><rect x="6" y="7" width="1" height="1" /><rect x="7" y="7" width="1" height="1" /></svg>
+						<svg class="invader" viewBox="0 0 11 8" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><rect x="2" y="0" width="1" height="1" /><rect x="8" y="0" width="1" height="1" /><rect x="3" y="1" width="1" height="1" /><rect x="7" y="1" width="1" height="1" /><rect x="2" y="2" width="1" height="1" /><rect x="3" y="2" width="1" height="1" /><rect x="4" y="2" width="1" height="1" /><rect x="5" y="2" width="1" height="1" /><rect x="6" y="2" width="1" height="1" /><rect x="7" y="2" width="1" height="1" /><rect x="8" y="2" width="1" height="1" /><rect x="1" y="3" width="1" height="1" /><rect x="2" y="3" width="1" height="1" /><rect x="4" y="3" width="1" height="1" /><rect x="5" y="3" width="1" height="1" /><rect x="6" y="3" width="1" height="1" /><rect x="8" y="3" width="1" height="1" /><rect x="9" y="3" width="1" height="1" /><rect x="0" y="4" width="1" height="1" /><rect x="1" y="4" width="1" height="1" /><rect x="2" y="4" width="1" height="1" /><rect x="3" y="4" width="1" height="1" /><rect x="4" y="4" width="1" height="1" /><rect x="5" y="4" width="1" height="1" /><rect x="6" y="4" width="1" height="1" /><rect x="7" y="4" width="1" height="1" /><rect x="8" y="4" width="1" height="1" /><rect x="9" y="4" width="1" height="1" /><rect x="10" y="4" width="1" height="1" /><rect x="0" y="5" width="1" height="1" /><rect x="2" y="5" width="1" height="1" /><rect x="3" y="5" width="1" height="1" /><rect x="4" y="5" width="1" height="1" /><rect x="5" y="5" width="1" height="1" /><rect x="6" y="5" width="1" height="1" /><rect x="7" y="5" width="1" height="1" /><rect x="8" y="5" width="1" height="1" /><rect x="10" y="5" width="1" height="1" /><rect x="0" y="6" width="1" height="1" /><rect x="2" y="6" width="1" height="1" /><rect x="8" y="6" width="1" height="1" /><rect x="10" y="6" width="1" height="1" /><rect x="3" y="7" width="1" height="1" /><rect x="4" y="7" width="1" height="1" /><rect x="6" y="7" width="1" height="1" /><rect x="7" y="7" width="1" height="1" /></svg>
 						<p class="score" aria-hidden="true">HI 004200 · 1UP</p>
 						<p class="prompt" aria-hidden="true">$ termcade<span class="cursor"></span></p>
 					</div>
 				</div>
 			</div>
 			<div class="copy">
-				<p class="sticker">Play now · in your terminal</p>
+				<p class="sticker">Alpha</p>
 				<h2 id="termcade-title">termcade</h2>
-				<p class="pitch">An arcade in the window you already have open.</p>
-				<ol class="beats">
-					<li><b>1</b> Type <code>termcade</code></li>
-					<li><b>2</b> Pick Asteroid, Tetris or Brickough</li>
-					<li><b>3</b> Get absolutely nothing done</li>
-				</ol>
-				<p class="more">
-					Block pixels squeeze two or three dots into every character, so the games look sharper than a terminal has any
-					right to. Every game runs in its own sandbox, and the same binary helps you make and share your own.
+				<p class="description">
+					Play Asteroid, Tetris, and Brickough right in your terminal, with block characters for pixels. Chase a high
+					score or use the included tools to build and share a game of your own.
 				</p>
 				<div class="actions">
-					<a class="play" href="https://www.termca.de">Get termcade <span aria-hidden="true">↗</span></a>
-					<a class="side" href="https://github.com/aviorstudio/termcade">Source on GitHub ↗</a>
+					<a class="primary-action" href="https://www.termca.de">Get started <ExternalArrow /></a>
+					<a class="secondary-action" href="https://github.com/aviorstudio/termcade">GitHub <ExternalArrow /></a>
 				</div>
 			</div>
 		</section>
 
-		<section class="game castle" id="castle-drop" aria-labelledby="castle-title">
+		<section class="project-card game castle" id="castle-drop" aria-labelledby="castle-title">
 			<div class="art">
 				<figure class="frame">
 					<img
@@ -86,28 +48,18 @@ import Full from '../layouts/Full.astro';
 						loading="lazy"
 					/>
 				</figure>
-				<span class="burst" aria-hidden="true">Goblins!</span>
 			</div>
 			<div class="copy">
-				<p class="sticker">Play now · in your browser</p>
+				<p class="sticker">Coming soon</p>
 				<h2 id="castle-title">Castle Drop</h2>
-				<p class="pitch">The goblins are coming. You have cards, towers and two very good throwing arms.</p>
-				<ol class="beats">
-					<li><b>1</b> Draw a hand of cards</li>
-					<li><b>2</b> Raise towers in the goblins' path</li>
-					<li><b>3</b> Grab a goblin. Throw it at the others.</li>
-				</ol>
-				<p class="more">
-					Spells blow goblins back, trip them up and drop them into pits. Each land is a winding map of fights, merchants
-					and surprises with a giant waiting at the end, and every win adds a card to your deck.
+				<p class="description">
+					Build a deck of towers and spells to hold your castle against waves of goblins. Pick up goblins and throw them
+					into each other, then carry the cards you earn into the next fight.
 				</p>
-				<div class="actions">
-					<a class="play" href="https://castledrop.avior.studio">Play in your browser <span aria-hidden="true">↗</span></a>
-				</div>
 			</div>
 		</section>
 
-		<section class="game fianchetto" id="fianchetto" aria-labelledby="fianchetto-title">
+		<section class="project-card game fianchetto" id="fianchetto" aria-labelledby="fianchetto-title">
 			<div class="art">
 				<figure class="frame">
 					<img
@@ -118,140 +70,75 @@ import Full from '../layouts/Full.astro';
 						loading="lazy"
 					/>
 				</figure>
-				<img class="pop" src="/art/fianchetto-queen.webp" alt="" width="445" height="443" loading="lazy" />
 			</div>
 			<div class="copy">
-				<p class="sticker">In the workshop</p>
+				<p class="sticker">Coming soon</p>
 				<h2 id="fianchetto-title">Fianchetto</h2>
-				<p class="pitch">Chess, except you start with a king and a hand of cards.</p>
-				<ol class="beats">
-					<li><b>1</b> Summon pieces from your hand</li>
-					<li><b>2</b> Cast spells: Pin, Fortress, Zugzwang</li>
-					<li><b>3</b> Take their king before they take yours</li>
-				</ol>
-				<p class="more">
-					Your mana grows every turn and every piece moves once. Run the gauntlet of three themed enemies, or build a deck
-					of your own and pick your opponent. It's built for a phone held upright, like a chess app.
+				<p class="description">
+					Start a chess match with just a king and a hand of cards. Spend mana to summon your pieces or cast spells, then
+					try to take the opposing king. Play a three-fight run or build your own deck for a match.
 				</p>
 			</div>
 		</section>
 
-		<p class="outro">
-			Built with our own tools, and those are yours too: <a href="/devtools">peek at the workbench →</a>
-		</p>
+		<section class="project-card game sanctum" id="sanctum-crusade" aria-labelledby="sanctum-title">
+			<div class="art">
+				<figure class="frame">
+					<img
+						src="/art/sanctum-crusade-icon.webp"
+						alt="A crusader's helmet beside a shield bearing a golden sun"
+						width="256"
+						height="256"
+						loading="lazy"
+					/>
+				</figure>
+			</div>
+			<div class="copy">
+				<p class="sticker">In development</p>
+				<h2 id="sanctum-title">Sanctum Crusade</h2>
+				<p class="description">
+					Choose a champion and descend into the crypts beneath the Sanctum. Fight the restless dead room by room and
+					find a shrine to bring back your spoils in this mobile action RPG.
+				</p>
+			</div>
+		</section>
+
+		<section class="project-card game revik" id="fieldsofrevik" aria-labelledby="revik-title">
+			<div class="art">
+				<figure class="frame">
+					<img
+						src="/fieldsofrevik/preview.webp"
+						alt="An armored fox overlooks a forested hex map with a river and a volcano"
+						width="640"
+						height="360"
+						loading="lazy"
+					/>
+				</figure>
+			</div>
+			<div class="copy">
+				<p class="sticker">In development</p>
+				<h2 id="revik-title">Fields of Revik</h2>
+				<p class="description">
+					Build a deck of units and spells, then lead your forces into turn-based battles on a hex board. Decide where to
+					deploy your units and when to play each card.
+				</p>
+			</div>
+		</section>
 	</main>
 </Full>
 
 <style>
-	.games {
-		--accent: var(--paper);
-		width: min(1180px, calc(100% - 40px));
-		margin: 0 auto 60px;
-	}
-
-	/* ---- Hero and the shelf of game cartridges ---- */
-	.hero {
-		padding: 46px 0 40px;
-		text-align: center;
-	}
-	.eyebrow {
-		display: inline-flex;
-		align-items: center;
-		gap: 10px;
-		margin: 0;
-		color: var(--quiet);
-		font: 500 11px var(--mono);
-		letter-spacing: 0.16em;
-		text-transform: uppercase;
-	}
-	h1 {
-		margin: 18px 0 20px;
-		color: var(--bone);
-		font: 400 clamp(46px, 6.4vw, 86px) / 1.02 var(--serif);
-		letter-spacing: -0.02em;
-	}
-	h1 em {
-		display: inline-block;
-		color: var(--quiet);
-		transform: rotate(-2deg);
-	}
-	.lede {
-		max-width: 620px;
-		margin: 0 auto;
-		color: var(--quiet);
-		font-size: 18px;
-		line-height: 1.6;
-	}
-	.shelf {
-		display: grid;
-		grid-template-columns: repeat(4, minmax(0, 260px));
-		justify-content: center;
-		gap: 34px;
-		margin: 56px 0 0;
-	}
-	.cart {
-		position: relative;
-		display: flex;
-		flex-direction: column;
-		gap: 12px;
-		padding: 12px 12px 16px;
-		border-radius: 14px;
-		background: var(--accent);
-		color: var(--ink);
-		text-decoration: none;
-		box-shadow: 0 18px 40px #0007;
-		transform: rotate(var(--tilt));
-		transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
-	}
-	.cart:hover,
-	.cart:focus-visible {
-		transform: rotate(0deg) translateY(-10px) scale(1.04);
-	}
-	.cart.termcade {
-		--tilt: -4deg;
-	}
-	.cart.castle {
-		--tilt: 2deg;
-	}
-	.cart.fianchetto {
-		--tilt: -1.5deg;
-	}
-	.cart-art {
-		display: grid;
-		place-items: center;
-		width: 100%;
-		aspect-ratio: 4 / 3;
-		border-radius: 8px;
-		object-fit: cover;
-		background: var(--ink-deep);
-	}
-	.cart.castle .cart-art {
-		object-position: 22% 50%;
-	}
-	.cart-name {
-		font: italic 400 26px var(--serif);
-		text-align: left;
-		padding-left: 4px;
-	}
 	.sticker {
 		display: inline-block;
 		width: max-content;
 		margin: 0;
 		padding: 6px 12px;
 		border-radius: 999px;
-		background: var(--ink);
-		color: var(--accent);
+		background: var(--accent);
+		color: var(--ink);
 		font: 700 11px var(--mono);
 		letter-spacing: 0.08em;
 		text-transform: uppercase;
-	}
-	.cart .sticker {
-		position: absolute;
-		top: -12px;
-		right: -10px;
-		rotate: 8deg;
-		box-shadow: 0 4px 12px #0006;
-		animation: bob 3s ease-in-out infinite;
 	}
 
 	/* ---- Each game has its own colour world ---- */
@@ -267,144 +154,22 @@ import Full from '../layouts/Full.astro';
 		--accent: #e3a0b4;
 		--wash: #2c1d24;
 	}
-
-	.game {
-		display: grid;
-		grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-		align-items: center;
-		gap: 64px;
-		margin: 80px 0 0;
-		padding: 56px;
-		border-radius: 28px;
-		background: var(--wash);
-		scroll-margin-top: 20px;
+	.revik {
+		--accent: #bdce83;
+		--wash: #232b1b;
 	}
-	.game.castle .art {
-		order: 2;
-	}
-	.copy .sticker {
-		background: var(--accent);
-		color: var(--ink);
-	}
-	.game h2 {
-		margin: 18px 0 8px;
-		color: var(--bone);
-		font: 400 clamp(44px, 5vw, 64px) / 1 var(--serif);
-		letter-spacing: -0.02em;
-	}
-	.pitch {
-		margin: 0 0 26px;
-		color: var(--accent);
-		font: italic 400 22px / 1.35 var(--serif);
-	}
-	.beats {
-		display: grid;
-		gap: 10px;
-		margin: 0 0 26px;
-		padding: 0;
-		list-style: none;
-	}
-	.beats li {
-		display: flex;
-		align-items: center;
-		gap: 14px;
-		color: var(--paper);
-		font-size: 16px;
-	}
-	.beats b {
-		display: grid;
-		place-items: center;
-		flex: none;
-		width: 30px;
-		height: 30px;
-		border-radius: 50%;
-		background: var(--accent);
-		color: var(--ink);
-		font: 700 13px var(--mono);
-	}
-	.beats li:nth-child(2) b {
-		rotate: -8deg;
-	}
-	.beats li:nth-child(3) b {
-		rotate: 6deg;
-	}
-	.beats code {
-		background: #0005;
-		color: var(--accent);
-	}
-	.more {
-		max-width: 480px;
-		margin: 0 0 30px;
-		color: var(--quiet);
-		font-size: 15px;
-		line-height: 1.7;
-	}
-	.fianchetto .more {
-		margin-bottom: 0;
-	}
-	.actions {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 22px;
-	}
-	.play {
-		display: inline-flex;
-		gap: 14px;
-		padding: 16px 26px;
-		border-radius: 999px;
-		background: var(--accent);
-		color: var(--ink);
-		font-size: 15px;
-		font-weight: 700;
-		text-decoration: none;
-		box-shadow: 0 6px 0 color-mix(in srgb, var(--accent) 45%, #000);
-		transition:
-			transform 0.12s ease,
-			box-shadow 0.12s ease;
-	}
-	.play:hover {
-		transform: translateY(-2px);
-		box-shadow: 0 8px 0 color-mix(in srgb, var(--accent) 45%, #000);
-	}
-	.play:active {
-		transform: translateY(4px);
-		box-shadow: 0 2px 0 color-mix(in srgb, var(--accent) 45%, #000);
-	}
-	.side {
-		color: var(--paper);
-		font-size: 14px;
-		text-decoration: none;
-		border-bottom: 1px solid var(--line);
-	}
-	.side:hover {
-		border-bottom-color: var(--paper);
+	.sanctum {
+		--accent: #afc8e7;
+		--wash: #242a36;
 	}
 
 	/* ---- The art side ---- */
-	.art {
-		position: relative;
-	}
 	.frame {
 		margin: 0;
 		padding: 10px;
 		border-radius: 18px;
 		background: var(--accent);
 		box-shadow: 0 24px 50px #0008;
-		rotate: -2.5deg;
-		transition:
-			rotate 0.3s cubic-bezier(0.3, 1.6, 0.5, 1),
-			scale 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
-	}
-	.game:hover .frame {
-		rotate: -1deg;
-		scale: 1.02;
-	}
-	.fianchetto .frame {
-		rotate: 2.5deg;
-	}
-	.fianchetto:hover .frame {
-		rotate: 1deg;
 	}
 	.frame img {
 		display: block;
@@ -412,49 +177,16 @@ import Full from '../layouts/Full.astro';
 		height: auto;
 		border-radius: 10px;
 	}
-	.burst {
-		position: absolute;
-		top: -30px;
-		right: -18px;
-		padding: 30px 34px;
-		background: var(--accent);
-		color: var(--ink);
-		font: italic 700 22px var(--serif);
-		clip-path: polygon(
-			50% 0,
-			61% 18%,
-			82% 8%,
-			80% 31%,
-			100% 38%,
-			84% 54%,
-			96% 74%,
-			74% 74%,
-			70% 98%,
-			52% 82%,
-			32% 100%,
-			28% 76%,
-			4% 80%,
-			16% 58%,
-			0 42%,
-			20% 32%,
-			14% 8%,
-			38% 18%
-		);
-		rotate: 10deg;
-		animation: bob 2.6s ease-in-out infinite;
+	.sanctum .frame {
+		display: grid;
+		place-items: center;
+		aspect-ratio: 16 / 9;
+		border: 1px solid var(--accent);
+		background: var(--ink-deep);
 	}
-	.pop {
-		position: absolute;
-		width: 34%;
-		left: -5%;
-		bottom: -18%;
-		border-radius: 50%;
-		border: 6px solid var(--accent);
-		box-shadow: 0 16px 34px #0009;
-		rotate: -8deg;
-		animation: bob 3.4s ease-in-out infinite;
+	.sanctum .frame img {
+		width: min(52%, 256px);
 	}
-
 	/* termcade's terminal */
 	.terminal {
 		border-radius: 14px;
@@ -464,35 +196,19 @@ import Full from '../layouts/Full.astro';
 		box-shadow:
 			0 24px 50px #0008,
 			0 0 60px color-mix(in srgb, var(--accent) 14%, transparent);
-		rotate: 2deg;
-		transition:
-			rotate 0.3s cubic-bezier(0.3, 1.6, 0.5, 1),
-			scale 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
 	}
-	.game:hover .terminal {
-		rotate: 0.5deg;
+	:is(.frame, .terminal) {
+		transition: scale 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
+	}
+	.game:hover :is(.frame, .terminal) {
 		scale: 1.02;
 	}
 	.bar {
-		display: flex;
-		align-items: center;
-		gap: 7px;
 		padding: 11px 14px;
 		background: #1a231c;
 		color: var(--faint);
 		font: 11px var(--mono);
-	}
-	.bar i {
-		width: 11px;
-		height: 11px;
-		border-radius: 50%;
-		background: #3a4a3d;
-	}
-	.bar i:first-child {
-		background: var(--seal);
-	}
-	.bar span {
-		margin-left: auto;
+		text-align: right;
 	}
 	.screen {
 		display: grid;
@@ -503,11 +219,8 @@ import Full from '../layouts/Full.astro';
 		text-shadow: 0 0 12px color-mix(in srgb, var(--accent) 50%, transparent);
 	}
 	.invader {
-		width: 44%;
-		height: auto;
-	}
-	.invader.big {
 		width: min(190px, 46%);
+		height: auto;
 		animation: march 1.6s steps(2) infinite;
 	}
 	.score {
@@ -530,31 +243,7 @@ import Full from '../layouts/Full.astro';
 		background: var(--accent);
 		animation: blink 1s steps(2) infinite;
 	}
-	.cart.termcade .cart-art {
-		background: #0c120d;
-		color: #a6e37f;
-	}
 
-	.outro {
-		margin: 80px 0 0;
-		color: var(--quiet);
-		font: italic 400 20px var(--serif);
-		text-align: center;
-	}
-	.outro a {
-		color: var(--bone);
-		text-decoration: none;
-		border-bottom: 1px solid var(--line);
-	}
-	.outro a:hover {
-		border-bottom-color: var(--bone);
-	}
-
-	@keyframes bob {
-		50% {
-			translate: 0 -5px;
-		}
-	}
 	@keyframes march {
 		50% {
 			translate: 14px 0;
@@ -566,65 +255,8 @@ import Full from '../layouts/Full.astro';
 		}
 	}
 	@media (prefers-reduced-motion: reduce) {
-		.games :is(.sticker, .burst, .pop, .invader, .cursor) {
+		.games :is(.invader, .cursor) {
 			animation: none;
-		}
-	}
-
-	@media (max-width: 900px) {
-		.game {
-			grid-template-columns: 1fr;
-			gap: 44px;
-			padding: 36px 28px 40px;
-		}
-		.game.castle .art {
-			order: 0;
-		}
-		.shelf {
-			gap: 22px;
-		}
-	}
-	@media (max-width: 640px) {
-		.games {
-			width: calc(100% - 28px);
-		}
-		.hero {
-			padding-top: 26px;
-		}
-		.lede {
-			font-size: 16px;
-		}
-		.shelf {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-			gap: 12px;
-			margin-top: 40px;
-		}
-		.cart {
-			padding: 7px 7px 10px;
-			border-radius: 10px;
-			gap: 8px;
-		}
-		.cart-name {
-			font-size: 16px;
-		}
-		.cart .sticker {
-			font-size: 8px;
-			padding: 4px 7px;
-			top: -10px;
-			right: -6px;
-		}
-		.game {
-			margin-top: 56px;
-			padding: 28px 20px 32px;
-			border-radius: 20px;
-		}
-		.pitch {
-			font-size: 19px;
-		}
-		.burst {
-			font-size: 17px;
-			padding: 22px 24px;
-			right: -6px;
 		}
 	}
 </style>

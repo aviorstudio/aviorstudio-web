@@ -1,0 +1,280 @@
+---
+import ExternalArrow from '../components/ExternalArrow.astro';
+import Full from '../layouts/Full.astro';
+import '../styles/project-list.css';
+
+const addons = [
+	{
+		name: 'gd-audio',
+		tagline: 'Music and pooled sound effects',
+		copy: 'One <code>GdAudio</code> autoload: configure a looping music stream with fades and a persisted volume, register named samples, then <code>play_sfx("click")</code>. Effects play out of a player pool you size. Volume is written to a config file you name, so the settings UI stays in the game.',
+	},
+	{
+		name: 'gd-env',
+		tagline: 'Environment and config loading',
+		copy: 'Typed OS environment lookups with defaults, <code>.env</code> parsing, and JSON config from a file or an HTTP endpoint. It deliberately does not decide which source wins when several are present. Client-side config is public either way, so nothing here is a place for secrets.',
+	},
+	{
+		name: 'gd-gesture',
+		tagline: 'Pointer normalization and gestures',
+		copy: 'Mouse and touch collapse into one typed pointer stream, and a recognizer turns that into tap, double tap, long press, swipe, drag and pinch. Use the global autoload for one shared stream, or the two modules directly when a split-screen or editor scene needs its own thresholds.',
+	},
+	{
+		name: 'gd-network',
+		tagline: 'HTTP, WebSocket and retry primitives',
+		copy: 'A callback JSON HTTP client that uses <code>HTTPRequest</code> natively and a <code>JavaScriptBridge</code> fetch bridge on web, plus a request pool, token-bucket rate limiting, deterministic retry backoff, ordered delta windows and a shared error catalog. Auth, sessions, matchmaking and reconnect policy are left to the game.',
+	},
+	{
+		name: 'gd-object-pool',
+		tagline: 'Object and node reuse',
+		copy: 'Acquire and return instances of any class instead of allocating per bullet, card or effect, with <code>warm_pool</code> to pre-allocate before gameplay and counters for created, reused, returned and disposed. Objects come back clean through a <code>reset</code> method or a callable you supply.',
+	},
+	{
+		name: 'gd-observe',
+		tagline: 'Local observability with a terminal dashboard',
+		copy: 'Timers, gauges and counters alongside logs, events and per-frame traces, all tagged with a context you push and pop. A localhost WebSocket server streams them live to a terminal UI. Metrics are in-memory and local — the point is to see the data before deciding whether any of it should leave the machine.',
+		cli: 'Companion: gd-observe-cli, a Rust terminal UI with Ratatui',
+	},
+	{
+		name: 'gd-playwright',
+		tagline: 'Named handles for web-export browser tests',
+		copy: 'The addon writes element positions, events and test state to browser globals during a web run; the CLI reads them over CDP so a test can click <code>start_button</code> instead of a coordinate. The CLI is strictly read-only — it never mutates browser or game state. Disabled builds no-op, so the calls are safe to leave in.',
+		cli: 'Companion: gd-playwright-cli, a Rust CLI',
+	},
+	{
+		name: 'gd-pocketbase',
+		tagline: 'PocketBase auth and session primitives',
+		copy: "Normalizes either a native <code>{token, record}</code> response or a backend proxy's <code>{access_token, user}</code> into one shape, then handles JWT expiry, persisted sessions and stable client IDs. Games keep HTTP transport and refresh policy; no superuser credential ever needs to reach the client.",
+	},
+	{
+		name: 'gd-redis',
+		tagline: 'A Redis client over RESP',
+		copy: 'SET with a TTL, GET, DEL, cursor-based <code>scan_keys</code> rather than <code>KEYS</code>, and both blocking and non-blocking connects — for tools, dedicated servers and local utilities. <code>flushdb</code> stays disabled until dangerous commands are explicitly enabled, and web exports cannot open raw TCP at all.',
+	},
+	{
+		name: 'gd-responsive',
+		tagline: 'Layout that adapts to the viewport',
+		copy: 'Breakpoint classification, scale, margins and content width computed from a <code>.tres</code> config, plus layout, flex and grid nodes that run as <code>@tool</code> scripts so the result is visible while authoring rather than only at runtime. Take just the scale module if you already have containers of your own.',
+	},
+	{
+		name: 'gd-router',
+		tagline: 'Editor-first screen routing',
+		copy: 'A <code>GdRouter</code> autoload owns the route table, params and history while a <code>RouteHost</code> node mounts the active screen under a persistent main scene. Routes auto-discover from <code>*_screen/</code> folders while prototyping, or come from a committed route map so they are inspectable and reviewable in the editor.',
+	},
+	{
+		name: 'gd-serialization',
+		tagline: 'Objects to dictionaries and back',
+		copy: 'Boundary conversion for saves, HTTP and WebSocket payloads and safe clones, with configurable class resolution, ignored properties and key normalization. It serializes script variables, not scene-tree state; cyclic graphs are unsupported, and reflection costs enough that it does not belong in a hot loop.',
+	},
+	{
+		name: 'gd-supabase',
+		tagline: 'Supabase session helpers',
+		copy: 'JWT decoding and expiry checks, local session storage, and a stable client ID, without picking an auth UI or an HTTP client for you. It decodes tokens rather than verifying them, so refresh, revoke, encryption and server trust all stay deliberately on your side.',
+	},
+	{
+		name: 'gd-telemetry',
+		tagline: 'Event batching with no vendor attached',
+		copy: 'Build structured events — timestamp, level, context and subject IDs, message, metadata — queue them, and flush on a size or time threshold into whatever transport you already have. It picks no analytics vendor and opens no sockets, which is the entire design.',
+	},
+];
+
+const tools = [
+	{
+		id: 'gdam',
+		name: 'gdam',
+		description:
+			'Install Godot addons from GitHub Releases and pin them in a project manifest. Link a local addon while you develop it, and restore the same dependencies when a teammate clones the project.',
+		sample: { label: 'Install a Godot addon', code: 'gdam init\ngdam add @aviorstudio/gd-router\ngdam install' },
+		href: 'https://gdam.dev',
+		registryUrl: 'https://app.gdam.dev',
+	},
+	{
+		id: 'gdlint',
+		name: 'gdlint',
+		description:
+			'Catch unused GDScript code, leftover debug prints, and orphaned UIDs from your Godot project directory. Choose which checks to run in gdlint.toml.',
+		sample: { label: 'Check a GDScript project', code: 'gdlint init\ngdlint' },
+		href: 'https://gdlint.dev',
+	},
+	{
+		id: 'godot-goose',
+		name: 'godot-goose',
+		description:
+			'Write Godot 4 game code in Goose. Register classes, expose properties in the Inspector, and define signals through GDExtension bindings.',
+		sample: {
+			label: 'mover.goose',
+			code: 'import godot from "../..";\n\nstruct MoverProperties {\n    speed: f64 = 48.0\n}',
+		},
+		href: 'https://aviorstudio.github.io/godot-goose/',
+	},
+	{
+		id: 'emden',
+		name: 'Emden',
+		description:
+			'An entity component system written in Goose. Store typed components, query the entities that have them, and decide when systems run. Share the same simulation across a terminal, a server, and Godot.',
+		sample: {
+			label: 'Declare components in Goose',
+			code: 'import emden from "aviorstudio/emden@v0.0.1";\n\nstruct Position { x: i32 }\nstruct Velocity { x: i32 }',
+		},
+		href: 'https://aviorstudio.github.io/emden/',
+	},
+	{
+		id: 'spritesmith',
+		name: 'spritesmith',
+		description:
+			'Create a vector sprite from a prompt or a reference image, then refine its look and motion in the web editor. Export SVGs, PNGs, or animation sheets for your game.',
+		href: 'https://spritesmith.ai/',
+	},
+];
+---
+
+<Full
+	title="Dev tools — Avior Studio"
+	description="Explore gdam, gdlint, godot-goose, Emden, and spritesmith from Avior Studio."
+>
+	<main id="main-content" class="project-list">
+		<h1>Dev tools</h1>
+		<p class="subtitle">Supporting open source</p>
+
+		{tools.map((tool) => (
+			<section class:list={['project-card', tool.id]} id={tool.id} aria-labelledby={`${tool.id}-title`}>
+				{tool.sample ? (
+					<figure class="tool-preview">
+						<figcaption>{tool.sample.label}</figcaption>
+						<pre><code>{tool.sample.code}</code></pre>
+					</figure>
+				) : (
+					<figure class="tool-preview">
+						<div class="vector-art">
+							<img src="/art/dragon.svg" alt="Castle Drop's red dragon" loading="lazy" />
+							<img src="/art/goblin.svg" alt="A Castle Drop goblin" loading="lazy" />
+						</div>
+						<figcaption>Early Castle Drop vector art</figcaption>
+					</figure>
+				)}
+				<div class="copy">
+					<h2 id={`${tool.id}-title`}>{tool.name}</h2>
+					<p class="description">{tool.description}</p>
+					<div class="actions">
+						<a class="primary-action" href={tool.href}>Get started <ExternalArrow /></a>
+						{tool.registryUrl && (
+							<a class="secondary-action" href={tool.registryUrl}>Browse the registry <ExternalArrow /></a>
+						)}
+						<a class="secondary-action" href={`https://github.com/aviorstudio/${tool.id}`}>GitHub <ExternalArrow /></a>
+					</div>
+					{tool.id === 'gdam' && (
+						<details class="addon-catalog">
+							<summary>Explore {addons.length} Godot addons</summary>
+							<ul>
+								{addons.map((addon) => (
+									<li>
+										<details>
+											<summary><strong>{addon.name}</strong> · {addon.tagline}</summary>
+											<p set:html={addon.copy} />
+											{addon.cli && <p>{addon.cli}</p>}
+											<a class="secondary-action" href={`https://github.com/aviorstudio/${addon.name}`}>GitHub <ExternalArrow /></a>
+										</details>
+									</li>
+								))}
+							</ul>
+						</details>
+					)}
+				</div>
+			</section>
+		))}
+	</main>
+</Full>
+
+<style>
+	.gdam {
+		--accent: #afc8e7;
+		--wash: #242a36;
+	}
+	.gdlint {
+		--accent: #a6e37f;
+		--wash: #16231a;
+	}
+	.godot-goose {
+		--accent: #f4c45a;
+		--wash: #2a2618;
+	}
+	.emden {
+		--accent: #bdce83;
+		--wash: #232b1b;
+	}
+	.spritesmith {
+		--accent: #e3a0b4;
+		--wash: #2c1d24;
+	}
+
+	.copy h2 {
+		margin: 0 0 14px;
+	}
+	.tool-preview {
+		min-width: 0;
+		margin: 0;
+		overflow: hidden;
+		border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--ink));
+		border-radius: 14px;
+		background: var(--ink-deep);
+		box-shadow: 0 24px 50px #0008;
+	}
+	.tool-preview figcaption {
+		padding: 11px 18px;
+		background: var(--wash);
+		color: var(--quiet);
+		font: 500 12px var(--mono);
+	}
+	.tool-preview pre {
+		min-height: 155px;
+		margin: 0;
+		padding: 24px 20px;
+		color: var(--accent);
+		font: 15px / 1.65 var(--mono);
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+	}
+	.tool-preview pre code {
+		font: inherit;
+	}
+	.vector-art {
+		display: grid;
+		grid-template-columns: 2fr 1fr;
+		gap: 20px;
+		align-items: end;
+		padding: 22px;
+	}
+	.vector-art img {
+		width: 100%;
+	}
+
+	.addon-catalog {
+		margin-top: 28px;
+		border-top: 1px solid var(--line);
+		color: var(--quiet);
+		font-size: 14px;
+		line-height: 1.5;
+	}
+	.addon-catalog summary {
+		padding: 10px 0;
+		color: var(--paper);
+		cursor: pointer;
+	}
+	.addon-catalog ul {
+		margin: 0;
+		padding: 0 0 0 14px;
+		list-style: none;
+	}
+	.addon-catalog li {
+		border-top: 1px solid var(--line-soft);
+	}
+	.addon-catalog li details[open] {
+		padding-bottom: 12px;
+	}
+	.addon-catalog li p {
+		margin: 0 0 10px;
+	}
+	.gdam:has(.addon-catalog[open]) .tool-preview {
+		align-self: start;
+	}
+</style>
