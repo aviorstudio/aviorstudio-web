@@ -14,12 +14,12 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@primer/octicons": "^19.29.2",
-    "astro": "^7.2.8"
+    "@primer/octicons": "^19.43.0",
+    "astro": "^7.4.14"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.10",
-    "@biomejs/biome": "2.5.14",
+    "@astrojs/check": "^0.9.12",
+    "@biomejs/biome": "2.6.9",
     "@types/primer__octicons": "^19.21.0",
     "typescript": "6"
   }
