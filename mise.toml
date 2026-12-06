@@ -1,49 +1,75 @@
 [tools]
-"python" = "3.13.11"
-"bun" = "1.4.1"
-"node" = "24.18.1"
+python = "3.13.11"
+bun = "1.4.1"
+node = "24.18.1"
+actionlint = "1.7.12"
+shellcheck = "0.11.0"
+"github:nicodes/akros" = "0.0.17"
+gh = "2.83.0"
+gitleaks = "8.30.1"
 
 [env]
 BUN_OPTIONS = "--no-env-file"
-"TOOLS_ROOT" = "{{ get_env(name='TOOLS_ROOT', default=config_root ~ '/.ci-tools') }}"
-"GOTOOLCHAIN" = "local"
-"PYTHONDONTWRITEBYTECODE" = "1"
+PYTHONDONTWRITEBYTECODE = "1"
 
-[tasks."install"]
-run = ["bun install --frozen-lockfile"]
+[settings.task]
+run_auto_install = false
 
-[tasks."build"]
-run = "python3 \"$TOOLS_ROOT/helpers/verification.py\" build --name build --artifact dist -- mise run _build"
+[tasks.help]
+description = "List the studio's contributor tasks"
+run = "printf '%s\\n' 'mise run setup' 'mise run check' 'mise run build' 'mise run test' 'mise run dev' 'mise run stop' 'mise run clean'"
+
+[tasks.setup]
+description = "Install the pinned contributor toolchain"
+run = ["mise install --locked", "mise exec -- akros --fetch"]
+
+[tasks.install]
+description = "Install the locked Astro dependencies"
+run = "bun install --frozen-lockfile"
+
+[tasks.build]
+description = "Build and record the exact Astro export"
 depends = ["install"]
+run = "python3 -I -B scripts/verify-export.py build"
 
-[tasks."artifact-check"]
-run = ["python3 scripts/check-output.py", "python3 \"$TOOLS_ROOT/helpers/site-contract.py\" dist --budget scripts/site-budget.toml"]
+[tasks.artifact-check]
+description = "Check actual export markup, byte budgets, and source identity"
 depends = ["build"]
+run = "python3 -I -B scripts/verify-export.py test"
 
-[tasks."dev"]
-run = "python3 \"$TOOLS_ROOT/helpers/dev.py\" run --state .artifacts/dev --prepare '[\"ghenv\",\"local\",\"--\",\"mise\",\"run\",\"install\"]' --policy-input mise.toml -- ghenv local -- python3 \"$TOOLS_ROOT/helpers/static-site.py\""
-tools = {"github:nicodes/ghenv" = "v0.4.0"}
+[tasks.lint]
+description = "Check Astro source, types, and workflow configuration"
+run = ["bun x --no-install biome check", "bun run typecheck", "actionlint", "akros check"]
 
-[tasks."clean"]
-run = "python3 \"$TOOLS_ROOT/helpers/dev.py\" clean --state .artifacts/dev -- mise run _clean"
+[tasks."test:lint"]
+description = "Check native source and workflow policy"
+depends = ["lint"]
 
-[tasks."lint"]
-run = ["bun x --no-install biome check", "bun run typecheck"]
+[tasks."test:security"]
+description = "Scan authored site source"
+run = "gitleaks dir --redact --no-banner --max-target-megabytes=4 --config .gitleaks.toml ."
 
-[tasks."check"]
-run = [{"task" = "install"}, {"task" = "lint"}, {"task" = "build"}, {"task" = "artifact-check"}]
+[tasks.test]
+description = "Validate the built export and its source"
+run = ["python3 -I -B scripts/verify-export.py test", "mise run test:lint", "mise run test:security"]
 
-[tasks."_build"]
-run = ["bun run build"]
-hide = true
+[tasks.check]
+description = "Run the complete contributor gate"
+run = ["mise run build", "mise run test"]
 
-[tasks."stop"]
-run = "python3 \"$TOOLS_ROOT/helpers/dev.py\" stop --state .artifacts/dev"
+[tasks.dev]
+description = "Start the checkout's foreground Astro session"
+run = '''
+mise exec github:nicodes/ghenv@v0.4.0 -- python3 -I -B scripts/dev.py run --state .artifacts/dev \
+  --prepare '["ghenv","local","--","mise","run","install"]' \
+  --policy-input mise.toml --policy-input mise.lock --policy-input scripts/static-site.py \
+  -- ghenv local -- python3 -I -B scripts/static-site.py
+'''
 
-[tasks."_clean"]
-run = "python3 \"$TOOLS_ROOT/helpers/clean.py\" --path dist --path .astro"
-hide = true
+[tasks.stop]
+description = "Stop this checkout's Astro session"
+run = "python3 -I -B scripts/dev.py stop --state .artifacts/dev"
 
-[tasks."test"]
-run = "mise run artifact-check"
-depends = ["build"]
+[tasks.clean]
+description = "Clear generated outputs while the local Astro session is stopped"
+run = "python3 -I -B scripts/dev.py clean --state .artifacts/dev -- python3 -I -B scripts/verify-export.py clean"
