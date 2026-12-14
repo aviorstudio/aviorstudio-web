@@ -1,79 +1,79 @@
 version: 2
 updates:
-- package-ecosystem: bun
-  directory: /
-  schedule:
-    interval: weekly
-  groups:
-    bun-minor-patch:
-      patterns:
-      - "*"
-      update-types:
-      - minor
-      - patch
-- package-ecosystem: github-actions
-  directories:
-  - /
-  - /.akros
-  schedule:
-    interval: daily
-  open-pull-requests-limit: 5
-  cooldown:
-    default-days: 3
-    exclude:
-    - nicodes/akros*
-  groups:
-    routine-updates:
-      patterns:
-      - '*'
-      exclude-patterns:
-      - nicodes/akros*
-      - '*clerk*'
-      - '*pocketbase*'
-      - '*crypto*'
-      - '*jsonwebtoken*'
-      - '*jose*'
-      - '*oauth*'
-      - '*openid*'
-      - '*passport*'
-      - '*bcrypt*'
-      - '*argon2*'
-      - '@noble/*'
-      - '*prisma*'
-      - '*drizzle*'
-      - '*migrate*'
-      - '@astrojs/check'
-      - modernc.org/sqlite
-      - github.com/jackc/pgx/*
-      - github.com/go-sql-driver/mysql
-      - go.mongodb.org/mongo-driver/*
-      update-types:
-      - minor
-      - patch
-    akros:
-      patterns:
-      - nicodes/akros*
-    security-fixes:
-      applies-to: security-updates
-      patterns:
-      - '*'
-      exclude-patterns:
-      - nicodes/akros*
-      - '*clerk*'
-      - '*pocketbase*'
-      - '*crypto*'
-      - '*jsonwebtoken*'
-      - '*jose*'
-      - '*oauth*'
-      - '*openid*'
-      - '*passport*'
-      - '*bcrypt*'
-      - '*argon2*'
-      - '@noble/*'
-      - '*prisma*'
-      - '*drizzle*'
-      - '*migrate*'
-      - modernc.org/sqlite
-      - github.com/jackc/pgx/*
-      - github.com/go-sql-driver/mysql
-      - go.mongodb.org/mongo-driver/*
+  - package-ecosystem: bun
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      bun-minor-patch:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
+  - package-ecosystem: github-actions
+    directories:
+      - /
+      - /.akros
+    schedule:
+      interval: daily
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 3
+      exclude:
+        - nicodes/akros*
+    groups:
+      routine-updates:
+        patterns:
+          - "*"
+        exclude-patterns:
+          - nicodes/akros*
+          - "*clerk*"
+          - "*pocketbase*"
+          - "*crypto*"
+          - "*jsonwebtoken*"
+          - "*jose*"
+          - "*oauth*"
+          - "*openid*"
+          - "*passport*"
+          - "*bcrypt*"
+          - "*argon2*"
+          - "@noble/*"
+          - "*prisma*"
+          - "*drizzle*"
+          - "*migrate*"
+          - "@astrojs/check"
+          - modernc.org/sqlite
+          - github.com/jackc/pgx/*
+          - github.com/go-sql-driver/mysql
+          - go.mongodb.org/mongo-driver/*
+        update-types:
+          - minor
+          - patch
+      akros:
+        patterns:
+          - nicodes/akros*
+      security-fixes:
+        applies-to: security-updates
+        patterns:
+          - "*"
+        exclude-patterns:
+          - nicodes/akros*
+          - "*clerk*"
+          - "*pocketbase*"
+          - "*crypto*"
+          - "*jsonwebtoken*"
+          - "*jose*"
+          - "*oauth*"
+          - "*openid*"
+          - "*passport*"
+          - "*bcrypt*"
+          - "*argon2*"
+          - "@noble/*"
+          - "*prisma*"
+          - "*drizzle*"
+          - "*migrate*"
+          - modernc.org/sqlite
+          - github.com/jackc/pgx/*
+          - github.com/go-sql-driver/mysql
+          - go.mongodb.org/mongo-driver/*
