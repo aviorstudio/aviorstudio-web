@@ -1,5 +1,8 @@
-version = 1
-stack = "github-actions"
+version = 2
+
+[[recipes]]
+name = "typescript-website"
+path = "."
 
 [merge]
 mode = "auto"
@@ -9,11 +12,6 @@ required_checks = ["Test"]
 sensitive = ["*clerk*", "*pocketbase*", "*crypto*", "*jsonwebtoken*", "*jose*", "*oauth*", "*openid*", "*passport*", "*bcrypt*", "*argon2*", "@noble/*", "*prisma*", "*drizzle*", "*migrate*", "modernc.org/sqlite", "github.com/jackc/pgx/*", "github.com/go-sql-driver/mysql", "go.mongodb.org/mongo-driver/*"]
 managed = ["nicodes/komizo/*"]
 
-
-[[check.allow]]
-rule = "C-STRUCT"
-path = ".github/workflows/release.yml"
-reason = "The existing Vercel Git integration builds and publishes the committed Astro source."
 
 [project]
 name = "Avior Studio"
