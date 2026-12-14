@@ -4,7 +4,7 @@ bun = "1.4.1"
 node = "24.18.1"
 actionlint = "1.7.12"
 shellcheck = "0.11.0"
-"github:nicodes/akros" = "0.7.0"
+"github:nicodes/akros" = "0.8.0"
 gh = "2.83.0"
 gitleaks = "8.30.1"
 
@@ -47,7 +47,7 @@ depends = ["lint"]
 
 [tasks."test:security"]
 description = "Scan authored site source"
-run = "gitleaks dir --redact --no-banner --max-target-megabytes=4 --config .gitleaks.toml ."
+run = "akros recipe security --config"
 
 [tasks.test]
 description = "Validate the built export and its source"
