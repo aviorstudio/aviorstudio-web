@@ -12,7 +12,6 @@
         "@astrojs/check": "^0.9.12",
         "@biomejs/biome": "2.6.11",
         "@types/primer__octicons": "^19.21.0",
-        "typescript": "6",
       },
     },
   },
