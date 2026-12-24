@@ -20,3 +20,6 @@ component = "website"
 [workflows.ci]
 kind = "website-check"
 context = "test"
+
+[workflows.documentation]
+history = "privacy-aware"
