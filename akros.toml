@@ -17,6 +17,9 @@ managed = ["nicodes/komizo/*"]
 name = "Avior Studio"
 kind = "product"
 component = "website"
+[workflows]
+merge = "ci-legacy"
+
 [workflows.ci]
 kind = "website-check"
 context = "test"
