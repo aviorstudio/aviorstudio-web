@@ -52,7 +52,7 @@
   },
   "overrides": [
     {
-      "includes": [".akros/action.yml"],
+      "includes": [".akros/action.yml", ".github/workflows/merge.yml"],
       "formatter": {
         "enabled": false
       }
