@@ -15,11 +15,11 @@
   },
   "dependencies": {
     "@primer/octicons": "^19.44.0",
-    "astro": "^7.5.2"
+    "astro": "^7.5.3"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@biomejs/biome": "2.6.11",
+    "@biomejs/biome": "2.6.12",
     "@types/primer__octicons": "^19.21.0"
   }
 }
